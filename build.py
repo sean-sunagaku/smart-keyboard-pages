@@ -38,7 +38,7 @@ def render_article(source):
         for child in token.children or []:
             if child.type == "link_open":
                 href = child.attrGet("href")
-                if href == "mailto:sunagaku.dx@gmail.com":
+                if href == "mailto:sunagaku.app@gmail.com":
                     continue
                 if not href.startswith("https://"):
                     slug = Path(href).stem
