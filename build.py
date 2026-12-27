@@ -18,7 +18,7 @@ PAGES = {
     "terms-of-use": ("利用規約", "terms-of-use.md"),
     "privacy-policy": ("プライバシーポリシー", "privacy-policy.md"),
 }
-BRAND = '<span class="keyboard" aria-hidden="true"></span>Smart Keyboard'
+BRAND = '<span class="keyboard" aria-hidden="true"></span>スマキー'
 
 
 def render_article(source):
@@ -57,7 +57,7 @@ def write_page(slug="", article=""):
         current = ' aria-current="page"' if name == slug else ""
         links.append(f'<a href="{prefix}{name}/"{current}>{label}</a>')
     nav = '<nav>' + "\n".join(links) + '</nav>'
-    title = "Smart Keyboard"
+    title = "スマキー"
     if slug:
         title += " " + PAGES[slug][0]
         body = f"""<header><a class="brand" href="../">{BRAND}</a>{nav}</header>
