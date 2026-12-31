@@ -24,24 +24,7 @@ header {
   padding: 1.25rem 0;
 }
 .brand { gap: .48em; color: var(--ink); font-weight: 700; text-decoration: none; }
-.keyboard {
-  font-size: 1.25em;
-  width: 1.52em;
-  height: 1.14em;
-  border-radius: .25em;
-  background: var(--link);
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: .13em;
-}
-.keyboard::before, .keyboard::after { content: ""; }
-.keyboard::before {
-  width: 1.05em;
-  height: .4em;
-  background: radial-gradient(circle, white 48%, transparent 52%) 0 0 / 20% 50%;
-}
-.keyboard::after { width: .68em; height: .1em; border-radius: .1em; background: white; }
+.brand img { width: 1.5em; height: 1.5em; border-radius: 22%; }
 nav { flex-wrap: wrap; gap: 0 clamp(.8rem, 3vw, 1.5rem); font-size: .875rem; }
 nav a { padding: .35em 0; color: var(--muted); text-decoration: none; }
 nav a:hover, [aria-current] { color: var(--link); text-decoration: underline; }

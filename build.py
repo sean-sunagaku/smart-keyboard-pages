@@ -18,7 +18,9 @@ PAGES = {
     "terms-of-use": ("利用規約", "terms-of-use.md"),
     "privacy-policy": ("プライバシーポリシー", "privacy-policy.md"),
 }
-BRAND = '<span class="keyboard" aria-hidden="true"></span>スマキー'
+SITE_URL = "https://sean-sunagaku.github.io/smart-keyboard-pages/"
+# Unmodified iOS App/Assets.xcassets/AppIcon.appiconset/SmartKeyboard.png.
+ICON = "smakey.png"
 
 
 def render_article(source):
@@ -52,6 +54,8 @@ def render_article(source):
 
 def write_page(slug="", article=""):
     prefix = "../" if slug else "./"
+    url = SITE_URL + (f"{slug}/" if slug else "")
+    brand = f'<img src="{prefix}{ICON}" alt="" width="48" height="48">スマキー'
     links = []
     for name, (label, _) in PAGES.items():
         current = ' aria-current="page"' if name == slug else ""
@@ -60,12 +64,12 @@ def write_page(slug="", article=""):
     title = "スマキー"
     if slug:
         title += " " + PAGES[slug][0]
-        body = f"""<header><a class="brand" href="../">{BRAND}</a>{nav}</header>
+        body = f"""<header><a class="brand" href="../">{brand}</a>{nav}</header>
 <main>
 {article}</main>
 <footer><a href="#top">ページの先頭へ</a></footer>"""
     else:
-        body = f'<main class="home"><h1 class="brand">{BRAND}</h1>{nav}</main>'
+        body = f'<main class="home"><h1 class="brand">{brand}</h1>{nav}</main>'
     directory = OUTPUT / slug
     directory.mkdir(exist_ok=True)
     (directory / "index.html").write_text(f"""<!doctype html>
@@ -74,6 +78,15 @@ def write_page(slug="", article=""):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title>
+  <link rel="icon" type="image/png" href="{prefix}{ICON}">
+  <link rel="apple-touch-icon" href="{prefix}{ICON}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{escape(title)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE_URL}{ICON}">
+  <meta property="og:image:alt" content="スマキーのアプリアイコン">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
   <link rel="stylesheet" href="{prefix}style.css">
 </head>
 <body id="top">
